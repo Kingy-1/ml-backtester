@@ -42,3 +42,23 @@ def max_drawdown(equity: pd.Series) -> float:
     # (peak - min) / peak
     running_peak = equity.cummax()
     return ((equity - running_peak)/running_peak).min()
+
+if __name__ == "__main__":
+    import matplotlib.pyplot as plt
+    from backtester.data import load_prices
+
+    prices = load_prices("SPY", "2005-01-01")["Close"]
+    irx = load_prices("^IRX", "2005-01-01")["Close"]
+
+    returns = prices.pct_change().dropna()
+    equity = (1 + returns).cumprod()
+
+    print(f"Total return: {total_return(equity):.1%}")
+    print(f"CAGR:         {cagr(equity):.1%}")
+    print(f"Volatility:   {volatility(returns):.1%}")
+    print(f"Sharpe:       {sharpe(returns, irx):.2f}")
+    print(f"Max drawdown: {max_drawdown(equity):.1%}")
+
+    equity.plot(logy=True, title="SPY buy and hold")
+    plt.ylabel("Growth of $1")
+    plt.show()

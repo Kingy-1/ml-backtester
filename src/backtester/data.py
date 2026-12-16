@@ -1,5 +1,4 @@
 from pathlib import Path
-import metrics
 import pandas as pd
 import yfinance as yf
 
@@ -35,6 +34,7 @@ def load_prices(ticker: str, start: str, cache: bool = True) -> pd.DataFrame:
 
 def validate_prices(df: pd.DataFrame, ticker=None) -> None:
     """ Raise an error if the prices DataFrame is missing required columns. """
+    zero_volume = {"^IRX"} # Set to skip known indexes that have no volume
     
     required_columns = {"Close","High","Low","Open","Volume"}
     missing_columns = required_columns - set(df.columns)
@@ -59,8 +59,8 @@ def validate_prices(df: pd.DataFrame, ticker=None) -> None:
     if (df["High"] < prices.max(axis=1)).any() or (df["Low"] > prices.min(axis=1)).any():
         raise ValueError("High or Low doesn't match the day's prices.")
     
-    if (prices <= 0).any().any():
+    if (prices < 0).any().any():
         raise ValueError("Prices must be positive.")
 
-    if ticker == "^IRX" and (df["Volume"] <= 0).any():
+    if ticker not in zero_volume and (df["Volume"] <= 0).any():
         raise ValueError("Prices DataFrame contains days with zero volume.")
