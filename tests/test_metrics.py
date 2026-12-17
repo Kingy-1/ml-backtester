@@ -14,7 +14,7 @@ TEN_DAYS = pd.Series([100, 102, 101, 105, 103, 108, 110, 107, 112, 115], index=D
 RETURNS = pd.Series([0.02, 0.00, 0.02, 0.00])
 
 
-def test_total_return():
+def test_total_return():#c
     # 100 to 115 is a 15% gain.
     assert bm.total_return(TEN_DAYS) == pytest.approx(0.15)
 
