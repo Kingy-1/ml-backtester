@@ -59,6 +59,20 @@ if __name__ == "__main__":
     print(f"Sharpe:       {sharpe(returns, irx):.2f}")
     print(f"Max drawdown: {max_drawdown(equity):.1%}")
 
-    equity.plot(logy=True, title="SPY buy and hold")
+    prices2 = load_prices("AAPL", "2005-01-01")["Close"]
+    returns2 = prices2.pct_change().dropna()
+    equity2 = (1 + returns2).cumprod()
+
+    print(f"\nTotal return: {total_return(equity2):.1%}")
+    print(f"CAGR:         {cagr(equity2):.1%}")
+    print(f"Volatility:   {volatility(returns2):.1%}")
+    print(f"Sharpe:       {sharpe(returns2, irx):.2f}")
+    print(f"Max drawdown: {max_drawdown(equity2):.1%}")
+
+    equity2.plot(logy=True, title="SPY buy and hold")
     plt.ylabel("Growth of $1")
+    equity.plot(logy=True, title="SPY buy and hold")
+    plt.legend()
+    plt.show()
+
     plt.show()
