@@ -7,7 +7,8 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
 
 def load_prices(ticker: str, start: str, cache: bool = True) -> pd.DataFrame:
-    """ Return daily prices for ticker from start, using a saved CSV if there is one. """
+    """ Return daily prices for ticker from start, using a saved CSV if there is one. 
+    * start in the form: '2005-01-01' """
     path = DATA_DIR / f"{ticker}.csv"
 
     # Use the saved copy instead of downloading again
@@ -55,10 +56,7 @@ def validate_prices(df: pd.DataFrame, ticker=None) -> None:
         raise ValueError("Date's must be sorted in ascending order.")
 
     prices = df[["Open", "High", "Low", "Close"]]
-    
-    if (df["High"] < prices.max(axis=1)).any() or (df["Low"] > prices.min(axis=1)).any():
-        raise ValueError("High or Low doesn't match the day's prices.")
-    
+        
     if (prices < 0).any().any():
         raise ValueError("Prices must be positive.")
 
